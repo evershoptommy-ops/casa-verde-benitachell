@@ -1,0 +1,20 @@
+---
+// Blok "Laatste artikelen" voor de homepage: de drie nieuwste artikelen. Zonder artikelen staat er niets.
+import '../styles/blog.css';
+import BlogLijst from './BlogLijst.astro';
+import { artikelen } from '../lib/blog';
+import { blog } from '../data/blog';
+
+const lijst = (await artikelen()).slice(0, 3);
+---
+{lijst.length > 0 && (
+  <section class="blog-laatste" aria-labelledby="laatste-blogs">
+    <div class="blog-w">
+      <div class="blog-laatste-kop">
+        <h2 id="laatste-blogs">Laatste artikelen</h2>
+        <a class="blog-alle" href={blog.pad}>Alle artikelen</a>
+      </div>
+      <BlogLijst artikelen={lijst} kop="h3" />
+    </div>
+  </section>
+)}
