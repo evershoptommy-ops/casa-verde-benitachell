@@ -1,0 +1,91 @@
+---
+// Basis voor elke pagina: head (SEO, lettertypes, CSS), de wrapper met de huisstijl, de footer en /js/main.js.
+// Homepages (home) zetten hun eigen navigatie in de hero en krijgen de volledige SEO per taal (teksten.ts).
+// Andere pagina's (zoals de blog) krijgen bovenaan de navigatie in een donkere balk.
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import FooterTaal from '../components/FooterTaal.astro';
+import { teksten, type Taal } from '../data/teksten';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  lang?: Taal;
+  /** Homepage van een taal: hreflang, Open Graph, Twitter en het LodgingBusiness-schema. */
+  home?: boolean;
+}
+const { title, description, noindex = false, lang = 'nl', home = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const basis = Astro.site!.href.replace(/\/$/, '');
+const h = teksten[lang].head;
+const og = `${basis}/images/hero-pool.jpg`;
+const versie = '20260708-4';
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+{home && <meta name="keywords" content={h.keywords}>}
+<meta name="author" content="Casa Verde">
+<meta name="robots" content={noindex ? 'noindex' : 'index, follow'}>
+<link rel="canonical" href={canonical}>
+{home && (
+  <>
+    <link rel="alternate" hreflang="en" href={`${basis}/`}>
+    <link rel="alternate" hreflang="nl" href={`${basis}/nl/`}>
+    <link rel="alternate" hreflang="de" href={`${basis}/de/`}>
+    <link rel="alternate" hreflang="es" href={`${basis}/es/`}>
+    <link rel="alternate" hreflang="x-default" href={`${basis}/`}>
+    <meta property="og:type" content="lodging.hotel">
+    <meta property="og:title" content={h.ogTitel}>
+    <meta property="og:description" content={h.ogOmschrijving}>
+    <meta property="og:image" content={og}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content={h.ogAlt}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:site_name" content="Casa Verde">
+    <meta property="og:locale" content={h.locale}>
+    {h.localesAnders.map((l) => <meta property="og:locale:alternate" content={l}>)}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={h.twitterTitel}>
+    <meta name="twitter:description" content={h.twitterOmschrijving}>
+    <meta name="twitter:image" content={og}>
+  </>
+)}
+{!home && (
+  <>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={og}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:site_name" content="Casa Verde">
+    <meta property="og:locale" content={h.locale}>
+  </>
+)}
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%235E6347'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23F8F4EC' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+{home && <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">}
+<link rel="stylesheet" href={`/css/style.css?v=${versie}`}>
+{home && <script type="application/ld+json" is:inline set:html={JSON.stringify(h.schema, null, 2)} />}
+<slot name="head" />
+</head>
+<body>
+
+<div class={home ? undefined : 'pagina-los'} style="font-family:'Work Sans',sans-serif; color:#2E2A24; background:#F8F4EC; -webkit-font-smoothing:antialiased; overflow-x:hidden;">
+  {!home && <div class="site-kop"><Nav lang={lang} /></div>}
+  <slot />
+  {lang === 'nl' ? <Footer /> : <FooterTaal lang={lang} />}
+</div>
+
+<script is:inline src={`/js/main.js?v=${versie}`} defer></script>
+</body>
+</html>

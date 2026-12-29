@@ -1,0 +1,30 @@
+---
+// Over de woning: drie foto's en tekst. Teksten per taal: src/data/teksten.ts.
+import { teksten, type Taal } from '../data/teksten';
+
+interface Props {
+  lang: Taal;
+}
+const { lang } = Astro.props;
+const t = teksten[lang].overDeWoning;
+---
+  <section id="about" style="max-width:1180px; margin:0 auto; padding:120px 48px;">
+    <div class="section-inner about-grid" style="display:grid; grid-template-columns:1.04fr 0.96fr; gap:72px; align-items:center;">
+
+      <div class="about-photo-grid" style="display:grid; grid-template-columns:1.25fr 1fr; grid-template-rows:230px 170px; gap:16px;">
+        <img src="/images/living-room-staircase.jpg" alt={t.alt_open_woonkamer_met} style="grid-column:1; grid-row:1 / span 2; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:3px;">
+        <img src="/images/living-room-sofa.jpg" alt={t.alt_woonkamer_met_bank} style="grid-column:2; grid-row:1; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:3px;">
+        <img src="/images/kitchen.jpg" alt={t.alt_lichte_keuken_met} style="grid-column:2; grid-row:2; width:100%; height:100%; object-fit:cover; object-position:center 40%; border-radius:3px;">
+      </div>
+
+      <div>
+        <div style="font-size:13px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:#BC6644; margin-bottom:22px;">{t.over_de_woning}</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:46px; line-height:1.08; margin:0 0 26px; color:#2E2A24;">{t.een_lichte_duplex_oase}</h2>
+        <p style="font-size:16.5px; line-height:1.75; color:#5b554c; margin:0 0 20px; max-width:48ch;">{t.gelegen_op_de_zonnige}</p>
+        <p style="font-size:16.5px; line-height:1.75; color:#5b554c; margin:0; max-width:48ch;">{t.twee_lichte_slaapkamers_een}</p>
+        <div style="margin-top:36px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; color:#5E6347;">{t.uw_gastheren_van_casa}</div>
+      </div>
+    </div>
+  </section>
+
+  

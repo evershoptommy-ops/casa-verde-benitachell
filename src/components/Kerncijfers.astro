@@ -1,0 +1,32 @@
+---
+// Vier kerncijfers onder de hero. Teksten per taal: src/data/teksten.ts.
+import { teksten, type Taal } from '../data/teksten';
+
+interface Props {
+  lang: Taal;
+}
+const { lang } = Astro.props;
+const t = teksten[lang].kerncijfers;
+---
+  <section style="background:#EFE6D4; border-bottom:1px solid rgba(46,42,36,.07);">
+    <div class="section-inner" style="max-width:1180px; margin:0 auto; padding:0 48px; display:flex; flex-wrap:wrap;">
+      <div style="flex:1 1 0; min-width:160px; text-align:center; padding:38px 16px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:46px; font-weight:600; line-height:1; color:#5E6347;">4</div>
+        <div style="margin-top:10px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:#7A7464;">{t.slaapplaatsen}</div>
+      </div>
+      <div style="flex:1 1 0; min-width:160px; text-align:center; padding:38px 16px; border-left:1px solid rgba(46,42,36,.12);">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:46px; font-weight:600; line-height:1; color:#5E6347;">2</div>
+        <div style="margin-top:10px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:#7A7464;">{t.slaapkamers}</div>
+      </div>
+      <div style="flex:1 1 0; min-width:160px; text-align:center; padding:38px 16px; border-left:1px solid rgba(46,42,36,.12);">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:46px; font-weight:600; line-height:1; color:#5E6347;">{t.n9_2}</div>
+        <div style="margin-top:10px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:#7A7464;">{t.gastbeoordeling}</div>
+      </div>
+      <div style="flex:1 1 0; min-width:160px; text-align:center; padding:38px 16px; border-left:1px solid rgba(46,42,36,.12);">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:46px; font-weight:600; line-height:1; color:#5E6347;">5<span style="font-size:24px;"> min</span></div>
+        <div style="margin-top:10px; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:#7A7464;">{t.naar_het_strand}</div>
+      </div>
+    </div>
+  </section>
+
+  

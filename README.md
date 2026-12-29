@@ -4,37 +4,46 @@ Vakantiewoning-website voor Casa Verde, een duplex-appartement in Benitachell (C
 
 ## Structuur
 
+Sinds december 2026 is dit een **Astro**-site (statisch, gebouwd door Netlify). De pagina's zien er pixel voor pixel
+hetzelfde uit als de oude losse HTML-pagina's; de adressen (`/`, `/nl/`, `/de/`, `/es/` en de `success.html`-pagina's) zijn gelijk gebleven.
+
 ```
-/
-├── index.html          Homepage in het Engels (standaardtaal) — hero, over de woning,
-│                        voorzieningen, slaapkamers, locatie, reviews, boeken,
-│                        contactformulier, footer
-├── success.html         Engelse bedankpagina na het versturen van het contactformulier
-├── nl/
-│   ├── index.html       Nederlandse vertaling van de homepage
-│   └── success.html     Nederlandse bedankpagina
-├── de/
-│   ├── index.html       Duitse vertaling van de homepage
-│   └── success.html     Duitse bedankpagina
-├── es/
-│   ├── index.html       Spaanse vertaling van de homepage
-│   └── success.html     Spaanse bedankpagina
-├── css/
-│   └── style.css        Reset, :hover-states, responsive/mobiel overrides, taalwisselaar
-├── js/
-│   └── main.js           Footer-jaartal + Netlify Forms (AJAX met fallback) — gedeeld door alle 4 talen
-├── images/               Alle foto's (uitgepakt uit de originele design-export), gedeeld door alle talen
-│   └── gallery/
-│       ├── thumb/         Kleine WebP/JPG-versies (max 640px) voor de gallery-grid
-│       └── full/          Volledige resolutie voor de lightbox
-├── netlify.toml           Netlify build- en headers-configuratie
-├── robots.txt
-├── sitemap.xml
-├── .gitignore
-└── Casa Verde Homepage.html   Origineel Claude Design-exportbestand (bewaard als bron/backup)
+src/
+├── pages/
+│   ├── index.astro        Homepage Engels (standaardtaal)
+│   ├── nl/index.astro     Homepage Nederlands (hier komt het blok "Laatste artikelen" van de blog)
+│   ├── de/index.astro     Homepage Duits
+│   ├── es/index.astro     Homepage Spaans
+│   └── sitemap.xml.ts     Sitemap: 4 homepages met hreflang, plus de blog zodra die er is
+├── layouts/Base.astro     Head (SEO per taal), wrapper, footer en /js/main.js
+├── components/            Eén component per sectie (Hero, Kerncijfers, OverDeWoning, Galerij, Voorzieningen,
+│                          Slaapkamers, Omgeving, Beoordelingen, Boeken, Contact), Nav, Footer (NL) en FooterTaal
+└── data/
+    ├── teksten.ts         Alle teksten per taal (nl, en, de, es), ook title/description en het schema
+    └── site.ts            Naam, adres van de site en het menu (NL) + menu's van de andere talen
+public/
+├── css/style.css          Reset, :hover-states, mobiele overrides, taalwisselaar, opmaak van de blog
+├── js/main.js             Footer-jaartal, galerij-lightbox, Netlify Forms (AJAX met fallback)
+├── images/                Alle foto's (gallery/thumb en gallery/full voor de galerij)
+├── success.html, nl/ de/ es/success.html   Bedankpagina's na het contactformulier
+└── robots.txt
+netlify.toml               Build (npm run build → dist), headers, ingang /portaal en /portal
 ```
 
+## Teksten aanpassen
+
+Alle teksten staan in `src/data/teksten.ts`, per taal en per sectie. Pas een tekst daar aan; de opmaak staat in de
+componenten. Het menu staat in `src/data/site.ts`.
+
+## Blog (portaal van JAVAKA)
+
+De eigenaar kan via `casa-verde-benitachell.netlify.app/portaal` een Nederlandstalige blog aanzetten. Het portaal bouwt
+die dan automatisch in: pagina's op `/blog/`, een menu-item in het Nederlandse menu (of een link in de Nederlandse
+footer) en eventueel een blok "Laatste artikelen" op `/nl/`. De andere talen veranderen niet. Zie `CLAUDE.md`.
+
 ## Wat is er gedaan (en wat niet)
+
+_Hieronder de geschiedenis van de oorspronkelijke statische versie (paden zijn sindsdien verhuisd naar `public/` en `src/`)._
 
 Het **ontwerp zelf is niet aangepast** — alle teksten, kleuren, lay-out, foto's en typografie zijn exact hetzelfde gebleven. Wat wél is aangepakt:
 
@@ -48,26 +57,19 @@ Het **ontwerp zelf is niet aangepast** — alle teksten, kleuren, lay-out, foto'
 - **Fotogalerij**: 27 foto's uit de map `foto`s/` (huis, kamers, resort, strand) verwerkt tot een galerij tussen "Over de woning" en "Voorzieningen", op elke taalpagina met eigen vertaalde alt-teksten. Slider in Booking.com/Airbnb-stijl: één grote hoofdfoto met pijltjes en een teller (bv. "4 / 27"), en daaronder een duimnagel-strook van alle 27 foto's om direct naar een specifieke foto te springen — zelfde opzet op elk schermformaat, inclusief swipen op mobiel. Klik/tik op de hoofdfoto voor een volledig-scherm lightbox (PhotoSwipe v5 via CDN) met pijltjesnavigatie en pinch-to-zoom, geopend op precies de foto die je aan het bekijken was. Duimnagels zijn kleine WebP-afbeeldingen (met JPG-fallback via `<picture>`); de hoofdfoto en lightbox laden de volledige resolutie pas op het moment dat je die foto bekijkt. Alle 27 originele foto's staan ook nog als backup in `foto`s/` (niet in git, zie `.gitignore`).
 - **README + Git/Netlify-ready structuur** (dit bestand, `.gitignore`, `netlify.toml`).
 
-## Voor je live gaat: nog even nalopen
+## Voor je live gaat op een eigen domein
 
-1. **Domein**: vervang `https://casa-verde-benitachell.netlify.app/` (canonical URL's, Open Graph/Twitter image-URLs, hreflang-links, sitemap.xml) door je echte Netlify-/eigen domein — dit staat in `index.html`, `nl/index.html`, `de/index.html`, `es/index.html`, `robots.txt` en `sitemap.xml`.
-2. **`images/location-map.png`** is ~1 MB (het is 1:1 overgenomen uit de originele export om het beeld niet aan te tasten). Voor een snellere paginalaadtijd kun je dit bestand later comprimeren of naar JPEG converteren — puur een performance-optimalisatie, geen visuele wijziging.
-3. **Netlify Forms inschakelen**: zodra je deployt, detecteert Netlify alle 4 formulieren automatisch (dankzij `data-netlify="true"` op elke taalpagina). Ga daarna naar **Site settings → Forms** in Netlify om e-mailnotificaties in te stellen zodat je een mailtje krijgt bij elke aanvraag, in elke taal.
-4. **Google Maps-link**: de "Get directions"-link (en de vertaalde varianten) in de locatiesectie wijst al naar het juiste adres (Calle Thomas-Wilson, Cumbre del Sol, Benitachell) — controleer of dit klopt met het definitieve adres.
+1. **Domein**: zet het echte adres in `astro.config.mjs` (`site`), `src/data/site.ts` (`url`), `public/robots.txt` en in `teksten.ts` (de `image` in het schema).
+2. **Netlify Forms**: de 4 formulieren (`contact-en`/`-nl`/`-de`/`-es`) worden bij elke deploy gevonden. E-mailmeldingen stel je in bij **Site settings → Forms**.
 
 ## Lokaal bekijken
 
-Dit is een pure statische site (geen build-stap nodig). Open `index.html` direct in de browser, of start een lokale server:
-
 ```bash
-npx serve .
-# of
-python -m http.server 8000
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # bouwt naar dist/
 ```
 
-## Deployen naar Netlify
+## Deployen
 
-1. Push deze map naar een Git-repository (GitHub/GitLab/Bitbucket).
-2. In Netlify: **Add new site → Import an existing project**, kies de repo.
-3. Build command: leeg laten. Publish directory: `.` (staat al in `netlify.toml`).
-4. Deploy — Netlify Forms wordt automatisch actief na de eerste deploy.
+Netlify bouwt zelf bij elke push naar `main` (`npm run build`, publiceert `dist/`, Node 22; staat in `netlify.toml`).

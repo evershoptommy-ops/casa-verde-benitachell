@@ -1,0 +1,38 @@
+---
+// Navigatie: logo, menu (src/data/site.ts), taalkeuze en de boekknop. Staat in de hero van de homepages,
+// en op andere pagina's (zoals de blog) in de donkere balk van Base.astro.
+import { menu, menus } from '../data/site';
+import type { Taal } from '../data/teksten';
+
+interface Props {
+  lang: Taal;
+}
+const { lang } = Astro.props;
+const items = lang === 'nl' ? menu : menus[lang];
+const home = { nl: '/nl/', en: '/', de: '/de/', es: '/es/' }[lang];
+const nav = {
+  nl: { taal: 'Taal', boek: 'Boek uw verblijf' },
+  en: { taal: 'Language', boek: 'Book your stay' },
+  de: { taal: 'Sprache', boek: 'Jetzt buchen' },
+  es: { taal: 'Idioma', boek: 'Reserve su estancia' },
+}[lang];
+const vlaggen = [
+  { lang: 'en', href: '/', label: 'English', svg: '<rect width="20" height="14" fill="#012169"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#fff" stroke-width="2.6"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#C8102E" stroke-width="1"/><path d="M10,0 V14 M0,7 H20" stroke="#fff" stroke-width="4.6"/><path d="M10,0 V14 M0,7 H20" stroke="#C8102E" stroke-width="2"/>' },
+  { lang: 'nl', href: '/nl/', label: 'Nederlands', svg: '<rect width="20" height="14" fill="#21468B"/><rect width="20" height="9.33" fill="#fff"/><rect width="20" height="4.67" fill="#AE1C28"/>' },
+  { lang: 'de', href: '/de/', label: 'Deutsch', svg: '<rect width="20" height="14" fill="#FFCE00"/><rect width="20" height="9.33" fill="#DD0000"/><rect width="20" height="4.67" fill="#000"/>' },
+  { lang: 'es', href: '/es/', label: 'Español', svg: '<rect width="20" height="14" fill="#F1BF00"/><rect width="20" height="3.5" fill="#AA151B"/><rect y="10.5" width="20" height="3.5" fill="#AA151B"/>' },
+];
+---
+<nav class="site-nav" style="position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:34px 56px; z-index:3;">
+      <a href={home} class="nav-logo" style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; letter-spacing:.04em; color:#fff; text-decoration:none; text-shadow:0 1px 12px rgba(38,33,27,.45);">Casa Verde</a>
+      <div class="nav-links" style="display:flex; align-items:center; gap:40px;">
+        <span style="display:none;"></span>
+        {items.map((m) => <a href={m.href} class="nav-link" style="font-family:'Work Sans',sans-serif; font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.92); text-decoration:none; text-shadow:0 1px 10px rgba(38,33,27,.5);">{m.tekst}</a>)}
+        <div class="lang-switch" role="group" aria-label={nav.taal}>
+          {vlaggen.map((v) => (
+            <a href={v.href} aria-label={v.label} aria-current={v.lang === lang ? 'true' : undefined} class={v.lang === lang ? 'lang-flag lang-flag--active' : 'lang-flag'}><svg width="20" height="14" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" set:html={v.svg} /></a>
+          ))}
+        </div>
+        <a href={`${home}#book`} class="nav-cta" style="font-family:'Work Sans',sans-serif; font-size:12px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.55); padding:12px 24px; border-radius:2px; transition:background .25s,color .25s;">{nav.boek}</a>
+      </div>
+    </nav>

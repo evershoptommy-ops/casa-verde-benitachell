@@ -488,3 +488,116 @@ img {
     gap: 6px !important;
   }
 }
+
+/* =========================================================
+   PAGINA'S ZONDER HERO (zoals de blog) + DE BLOG
+   Alleen nieuwe klassen: de homepages veranderen hier niet door.
+   ========================================================= */
+
+/* De navigatie (wit) in een donkere balk in plaats van op de hero-foto. */
+.site-kop {
+  position: relative;
+  height: 118px;
+  background: #2E2A24;
+}
+
+/* Korte pagina's: de footer staat onderaan het scherm. */
+.pagina-los {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.pagina-los > footer {
+  margin-top: auto;
+}
+
+/* Footer-links (de Nederlandse footer; de blog kan hier een link bij krijgen). */
+.site-footer a {
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: rgba(255, 255, 255, .7);
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: #fff;
+}
+
+/* Blog (blogmodule van JAVAKA) in de huisstijl van Casa Verde. */
+.blog-w {
+  --blog-tekst: #2E2A24;
+  --blog-zacht: #5b554c;
+  --blog-accent: #BC6644;
+  --blog-breed: 1084px;
+}
+.blog-w h1,
+.blog-w h2,
+.blog-w h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  color: #2E2A24;
+}
+.blog-w .blog-kop h1 {
+  font-size: clamp(40px, 6vw, 60px);
+  line-height: 1.05;
+  margin: 0;
+}
+.blog-w a {
+  color: inherit;
+}
+.blog-w .blog-lijst h2,
+.blog-w .blog-lijst h3 {
+  font-size: clamp(26px, 1.3rem + 1vw, 34px);
+  margin: 0;
+}
+.blog-w .blog-lijst h2 a,
+.blog-w .blog-lijst h3 a {
+  text-decoration: none;
+}
+.blog-w .blog-lijst h2 a:hover,
+.blog-w .blog-lijst h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.blog-w .blog-alle,
+.blog-w .blog-kruim a {
+  color: #5E6347;
+}
+.blog-w .knop {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 36px;
+  border: none;
+  border-radius: 3px;
+  background: #BC6644;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: opacity .25s;
+}
+.blog-w .knop:hover {
+  opacity: .88;
+}
+.blog-laatste .blog-laatste-kop h2 {
+  font-size: 44px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .site-kop {
+    height: 76px;
+  }
+
+  /* De regel "header { min-height: 520px }" hierboven is voor de hero, niet voor de kop van de blog. */
+  .blog-w header {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .blog-laatste .blog-laatste-kop h2 {
+    font-size: 34px;
+  }
+}

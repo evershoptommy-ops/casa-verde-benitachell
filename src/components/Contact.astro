@@ -1,0 +1,53 @@
+---
+// Rechtstreeks aanvragen (Netlify Forms, per taal een eigen formulier). Teksten per taal: src/data/teksten.ts.
+import { teksten, type Taal } from '../data/teksten';
+
+interface Props {
+  lang: Taal;
+}
+const { lang } = Astro.props;
+const t = teksten[lang].contact;
+---
+  <section id="contact" style="background:#F8F4EC;">
+    <div class="section-inner contact-grid" style="max-width:1180px; margin:0 auto; padding:104px 48px; display:grid; grid-template-columns:0.9fr 1.1fr; gap:72px; align-items:start;">
+      <div>
+        <div style="font-size:13px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:#BC6644; margin-bottom:18px;">{t.neem_contact_op}</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:44px; line-height:1.1; margin:0 0 20px; color:#2E2A24;">{t.liever_rechtstreeks_boeken}</h2>
+        <p style="font-size:16.5px; line-height:1.75; color:#5b554c; margin:0; max-width:40ch;">{t.stuur_ons_uw_data}</p>
+      </div>
+
+      <form name={t.name_contact_nl} method="POST" data-netlify="true" netlify-honeypot="bot-field" action={t.action_nl_success_html} class="contact-form" data-msg-sending={t.msg_sending_uw_aanvraag_wordt} data-msg-success={t.msg_success_bedankt_uw_aanvraag} style="display:grid; gap:20px;">
+        <input type="hidden" name="form-name" value={t.name_contact_nl}>
+        <p style="display:none;">
+          <label>{t.vul_dit_niet_in} <input name="bot-field"></label>
+        </p>
+
+        <div class="contact-form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+          <label style="display:flex; flex-direction:column; gap:8px; font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:#7A7464;">
+            {t.naam}
+            <input type="text" name="name" required style="font-family:'Work Sans',sans-serif; font-size:15px; color:#2E2A24; background:#fff; border:1px solid rgba(46,42,36,.18); border-radius:4px; padding:13px 14px;">
+          </label>
+          <label style="display:flex; flex-direction:column; gap:8px; font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:#7A7464;">
+            {t.e_mail}
+            <input type="email" name="email" required style="font-family:'Work Sans',sans-serif; font-size:15px; color:#2E2A24; background:#fff; border:1px solid rgba(46,42,36,.18); border-radius:4px; padding:13px 14px;">
+          </label>
+        </div>
+
+        <label style="display:flex; flex-direction:column; gap:8px; font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:#7A7464;">
+          {t.gewenste_periode}
+          <input type="text" name="period" placeholder={t.placeholder_bijv_12_19} style="font-family:'Work Sans',sans-serif; font-size:15px; color:#2E2A24; background:#fff; border:1px solid rgba(46,42,36,.18); border-radius:4px; padding:13px 14px;">
+        </label>
+
+        <label style="display:flex; flex-direction:column; gap:8px; font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:#7A7464;">
+          {t.bericht}
+          <textarea name="message" rows="4" required style="font-family:'Work Sans',sans-serif; font-size:15px; color:#2E2A24; background:#fff; border:1px solid rgba(46,42,36,.18); border-radius:4px; padding:13px 14px; resize:vertical;"></textarea>
+        </label>
+
+        <button type="submit" class="contact-submit" style="justify-self:start; font-family:'Work Sans',sans-serif; font-size:13px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:#5E6347; border:none; padding:16px 36px; border-radius:3px; cursor:pointer; transition:opacity .25s;">{t.aanvraag_versturen}</button>
+
+        <p class="contact-form-status" role="status" aria-live="polite" style="display:none; font-size:14px; color:#5E6347; margin:0;"></p>
+      </form>
+    </div>
+  </section>
+
+  

@@ -19,3 +19,8 @@ Casa Verde Homepage.html
 # Ruwe brongalerij-foto's — verwerkt naar images/gallery/ (thumb + full,
 # WebP/JPG). Alleen lokale backup, niet nodig voor de site.
 foto`s/
+
+# Astro
+node_modules/
+dist/
+.astro/

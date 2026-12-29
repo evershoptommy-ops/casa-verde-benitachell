@@ -1,0 +1,48 @@
+---
+// De omgeving: afstanden en kaart. Teksten per taal: src/data/teksten.ts.
+import { teksten, type Taal } from '../data/teksten';
+
+interface Props {
+  lang: Taal;
+}
+const { lang } = Astro.props;
+const t = teksten[lang].omgeving;
+---
+  <section style="background:#F2EBDD; position:relative; z-index:1;">
+    <div class="section-inner" style="max-width:1180px; margin:0 auto; padding:120px 48px;">
+    <div style="font-size:13px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:#BC6644; margin-bottom:22px;">{t.de_omgeving}</div>
+    <div class="location-grid" style="display:grid; grid-template-columns:0.82fr 1.18fr; gap:72px; align-items:center;">
+      <div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:44px; line-height:1.1; margin:0 0 24px; color:#2E2A24;">{t.tussen_de_kliffen_van}</h2>
+        <p style="font-size:16.5px; line-height:1.75; color:#5b554c; margin:0 0 36px; max-width:42ch;">{t.gelegen_in_de_heuvels}</p>
+        <div style="display:flex; flex-direction:column;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding:15px 0; border-top:1px solid rgba(46,42,36,.14);"><span style="font-size:15px; color:#3a352e;">{t.baai_van_cala_del}</span><span style="font-family:'Cormorant Garamond',serif; font-size:19px; color:#5E6347;">5 min</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding:15px 0; border-top:1px solid rgba(46,42,36,.14);"><span style="font-size:15px; color:#3a352e;">{t.moraira_dorp_strand}</span><span style="font-family:'Cormorant Garamond',serif; font-size:19px; color:#5E6347;">12 min</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding:15px 0; border-top:1px solid rgba(46,42,36,.14);"><span style="font-size:15px; color:#3a352e;">Jávea (Xàbia)</span><span style="font-family:'Cormorant Garamond',serif; font-size:19px; color:#5E6347;">18 min</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding:15px 0; border-top:1px solid rgba(46,42,36,.14); border-bottom:1px solid rgba(46,42,36,.14);"><span style="font-size:15px; color:#3a352e;">{t.luchthaven_alicante}</span><span style="font-family:'Cormorant Garamond',serif; font-size:19px; color:#5E6347;">75 min</span></div>
+        </div>
+      </div>
+
+      <div class="location-map-box" style="position:relative; height:520px; border-radius:10px; overflow:hidden; box-shadow:0 26px 54px -24px rgba(46,42,36,.5), 0 3px 10px rgba(46,42,36,.10); border:1px solid rgba(46,42,36,.08);">
+        <img src="/images/location-map.png" alt={t.alt_kaart_met_casa} style="width:100%; height:100%; object-fit:cover; object-position:center;">
+
+        <div style="position:absolute; top:20px; left:20px; display:flex; align-items:center; gap:9px; background:rgba(255,255,255,.92); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:9px 15px; border-radius:100px; box-shadow:0 4px 16px -5px rgba(46,42,36,.4); font-size:11.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#5E6347;">
+          <span style="width:7px; height:7px; border-radius:50%; background:#BC6644;"></span>Cumbre del Sol
+        </div>
+
+        <div class="location-info-card" style="position:absolute; left:24px; bottom:24px; max-width:330px; background:rgba(248,244,236,.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-radius:8px; padding:22px 24px; box-shadow:0 14px 34px -12px rgba(46,42,36,.5);">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#BC6644" stroke="none" style="flex-shrink:0; margin-top:1px;"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg>
+            <div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:23px; line-height:1.05; color:#2E2A24;">Casa Verde</div>
+              <div style="font-size:13px; color:#7A7464; margin-top:4px; line-height:1.5;">Calle Thomas-Wilson<br>Benitachell, Costa Blanca</div>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Thomas+Wilson,+Cumbre+del+Sol,+Benitachell" target="_blank" rel="noopener" class="directions-link" style="display:inline-flex; align-items:center; gap:8px; margin-top:16px; font-family:'Work Sans',sans-serif; font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:#BC6644; padding:12px 20px; border-radius:5px; text-decoration:none; transition:opacity .25s;">{t.routebeschrijving} <span style="font-size:14px;">→</span></a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  

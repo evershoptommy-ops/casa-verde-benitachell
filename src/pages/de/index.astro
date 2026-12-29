@@ -1,0 +1,29 @@
+---
+// Homepage (de). Teksten: src/data/teksten.ts. Elke sectie is een component op een eigen regel.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Kerncijfers from '../../components/Kerncijfers.astro';
+import OverDeWoning from '../../components/OverDeWoning.astro';
+import Galerij from '../../components/Galerij.astro';
+import Voorzieningen from '../../components/Voorzieningen.astro';
+import Slaapkamers from '../../components/Slaapkamers.astro';
+import Omgeving from '../../components/Omgeving.astro';
+import Beoordelingen from '../../components/Beoordelingen.astro';
+import Boeken from '../../components/Boeken.astro';
+import Contact from '../../components/Contact.astro';
+import { teksten } from '../../data/teksten';
+
+const h = teksten.de.head;
+---
+<Base lang="de" home title={h.title} description={h.description}>
+  <Hero lang="de" />
+  <Kerncijfers lang="de" />
+  <OverDeWoning lang="de" />
+  <Galerij lang="de" />
+  <Voorzieningen lang="de" />
+  <Slaapkamers lang="de" />
+  <Omgeving lang="de" />
+  <Beoordelingen lang="de" />
+  <Boeken lang="de" />
+  <Contact lang="de" />
+</Base>
